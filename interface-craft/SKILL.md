@@ -7,7 +7,10 @@ description: Apply fine-grained interface craft when building or reviewing UI: t
 
 Polish is the sum of small decisions that nobody notices when they are right and everybody feels when they are wrong.
 
-The concepts live in `references/`, not here, so they can grow without touching this file. Start with [references/index.md](references/index.md): it lists every concept, when to use it and its severity, and points to the category file with the detail. Categories: [typography](references/typography.md), [geometry, icons and touch](references/geometry-icons-touch.md), [color and surfaces](references/color-surfaces.md), [motion](references/motion.md), [interaction and state](references/interaction-state.md).
+The concepts live in `references/`, not here, so they can grow without touching this file. Load them lazily:
+- Never open every category file up front. Read only [references/index.md](references/index.md): it lists every concept, when to use it and its severity, and points to the category file with the detail.
+- Pick the concepts whose **Use when** matches what is actually on the screen, then read only those concepts' blocks in their category files, when you apply them.
+- Do not re-read a block already read in this conversation.
 
 Each concept has: **what it is**, **the rule**, **how to apply it**, **the common failure**.
 

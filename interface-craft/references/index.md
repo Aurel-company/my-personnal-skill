@@ -85,3 +85,26 @@ Severity is the review order used by the workflow. The condition after the lette
 | Form steps | forms with more than ~6 fields or more than one screen of input | P0 when input is lost going back or on interruption; P2 when split too much |
 | Form validation | any form that can reject input | P1 when errors show while typing, only in an alert, or behind a disabled button |
 | Form motion | focus, errors, submit, step changes | P2; P1 when something animates while the user types |
+
+## Mobile navigation: [mobile-navigation.md](mobile-navigation.md)
+
+| Concept | Use when | Severity |
+|---|---|---|
+| Thumb zone | placing actions on a phone screen | P1 when the primary action is only reachable at the top |
+| Tab bar | an app with top-level destinations | P1 when tabs lose their state or labels are hidden |
+
+## Feedback and loading: [feedback-loading.md](feedback-loading.md)
+
+| Concept | Use when | Severity |
+|---|---|---|
+| Skeleton | content that loads from the network | P2; P1 when a full-screen spinner replaces it |
+| Loading delay and minimum duration | any loading indicator | P2; P1 when indicators flash on every tap |
+| Toast, snackbar or banner | confirming an action, showing an app state, reporting an error | P1 when an error that needs action disappears on its own |
+| Undo over confirmation | reversible actions (archive, delete to trash, move) | P2; P1 on frequent actions |
+
+## Touch and gestures: [touch-gestures.md](touch-gestures.md)
+
+| Concept | Use when | Severity |
+|---|---|---|
+| Press state | any tappable element on touch screens | P1 when a tap gives no immediate feedback |
+| Gesture conflicts | swipes, carousels, drags, maps, nested scroll | P0 when back or scroll becomes impossible |
