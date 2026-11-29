@@ -91,6 +91,6 @@ When reviewing an existing mobile plan or app against this skill, report each fi
 
 **Related** (only when the situation appears, no automatic call):
 - `responsive-web-app`: when the user actually wants the web app to work on phones, not a native app.
-- `interface-craft`: fine detail of touch targets, typography and surfaces on a screen.
+- `interface-craft`: fine detail of touch targets, typography and surfaces on a screen, and the design rules for mobile forms and bottom sheets.
 - `app-motion`: navigation transitions, sheets and feedback motion.
 - `apple-design`: gestures, sheets, springs and fluid physical motion on iOS.

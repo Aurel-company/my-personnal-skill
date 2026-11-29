@@ -44,7 +44,7 @@ Judgment, not sourced: the triage verdicts, the web-to-native mapping, the graph
 | contract-template.md | Judgment |
 | feature-triage.md | Judgment |
 | native-capabilities.md | Apple and Android docs listed above (passkeys, VisionKit, ML Kit, photo picker, location, WidgetKit, ActivityKit, shortcuts, Apple Pay, Google Pay); costs are judgment |
-| forms-and-input.md | Apple textContentType, Android Autofill, MDN autocomplete, Apple HIG, Material Design 3; split threshold is judgment |
+| forms-and-input.md | Apple textContentType, Android Autofill, MDN autocomplete, Apple HIG, Material Design 3; design rules and their sources in `interface-craft` |
 | data-and-lists.md | Apple HIG, Material Design 3; mappings are judgment |
 | web-to-native-patterns.md | Apple HIG, Material Design 3; mapping is judgment |
 | navigation-graph.md | Judgment (notation) |
