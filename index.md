@@ -40,7 +40,7 @@ Qui appelle qui. **Appel** = une étape du workflow appelle le skill avec l'outi
 | web-to-mobile-app | grilling | **Appel** | Étape 3 : grilling du design avant l'artefact |
 | web-to-mobile-app | design-without-ai-tells | **Appel** | Étape 3 : avant de livrer l'artefact de design |
 | web-to-mobile-app | responsive-web-app | souple | L'utilisateur veut en fait du responsive |
-| web-to-mobile-app | interface-craft | souple | Détails tactiles, typographie, surfaces d'un écran |
+| web-to-mobile-app | interface-craft | souple | Détails tactiles, typographie, surfaces d'un écran ; règles de formulaire mobile et de bottom sheet |
 | web-to-mobile-app | app-motion | souple | Transitions de navigation, sheets, feedback |
 | web-to-mobile-app | apple-design | souple | Gestes, sheets, springs sur iOS |
 

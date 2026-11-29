@@ -1,17 +1,18 @@
 # Forms and input
 
-Used at steps 1 and 4: how a web form becomes a mobile form. Native pickers per platform: [platform-conventions.md](platform-conventions.md). Keyboard covering inputs as an anti-pattern: [mobile-anti-patterns.md](mobile-anti-patterns.md).
+Used at steps 1 and 4: what is specific to turning a **web** form into a mobile form (keyboard types and autofill per field, keyboard handling per stack, web control → mobile control, web form → mobile form). The design rules are not repeated here: they live in the `interface-craft` skill, category **Mobile forms** (form layout, choice fields, keyboard zone, form steps, form validation, form motion), and **Bottom sheet**. Native pickers per platform: [platform-conventions.md](platform-conventions.md). Keyboard covering inputs as an anti-pattern: [mobile-anti-patterns.md](mobile-anti-patterns.md).
 
-## Contents
-- Keyboard and autofill per field type
-- Keyboard avoidance
-- Field order and return key
-- Validation
-- Splitting a long form
-- Pickers
-- Drafts and interruption
-- Sheet or full screen
-- Web form to mobile form
+## Design rules: where they live
+
+| Topic | `interface-craft` concept |
+|-------|---------------------------|
+| One column, visible labels, field size, help text | Form layout |
+| Which control for a choice, by number of options | Choice fields |
+| Field, label, error and primary button above the keyboard; return key order | Keyboard zone |
+| Reduce, then split by topic; progress, drafts, review step | Form steps |
+| When and where to show errors | Form validation |
+| Focus, errors, submit, step transitions | Form motion |
+| Form in a sheet or full screen | Bottom sheet: When to use a sheet |
 
 ## Keyboard and autofill per field type
 
@@ -33,7 +34,9 @@ Used at steps 1 and 4: how a web form becomes a mobile form. Native pickers per 
 
 Disable autocorrect and autocapitalization on emails, usernames, codes and URLs. For card payment, prefer the payment provider's native sheet or Apple Pay / Google Pay over raw card fields.
 
-## Keyboard avoidance
+## Keyboard handling by stack
+
+How to implement the Keyboard zone rule on each stack.
 
 | Rule | iOS | Android | Cross-platform |
 |------|-----|---------|----------------|
@@ -41,65 +44,19 @@ Disable autocorrect and autocapitalization on emails, usernames, codes and URLs.
 | Primary button stays reachable | Pinned above the keyboard, or in the navigation bar | Pinned above the keyboard, or in the top app bar | Same |
 | Dismiss | Scroll or tap outside dismisses the keyboard | Same; system back closes the keyboard first | Same |
 
-## Field order and return key
+## Web control to mobile control
 
-| Rule | Detail |
-|------|--------|
-| Return key | `Next` on every field but the last, `Done` / `Go` / `Send` on the last (iOS `returnKeyType`, Android `imeOptions`) |
-| Order | Focus moves in visual order; skip fields filled by a picker |
-| Fewer fields | Remove optional fields, derive what can be derived (city from postal code, country from locale) |
-| One column | Never side-by-side fields except very short pairs (expiry month / year) |
-
-## Validation
-
-| When | What | Where |
-|------|------|-------|
-| On blur | Format errors (email, phone) | Inline under the field, in plain language |
-| While typing | Only positive or progressive feedback (password strength, remaining characters) | Under the field |
-| On submit | All required fields, then server errors | Scroll to and focus the first error; screen reader announces it |
-| Server error on a field | Mapped to that field, not a generic alert | Inline |
-
-Never disable the submit button without saying what is missing.
-
-## Splitting a long form
-
-Judgment: more than one screen of fields, or more than about 6 fields, is a candidate for steps.
-
-| Rule | Detail |
-|------|--------|
-| One topic per step | Identity, address, payment… |
-| Progress | Step count or progress bar |
-| Back keeps data | Going back never clears a step |
-| Prefill | From account, previous orders, device (autofill, contacts, location) |
-| Review step | Summary with edit links before an irreversible submit |
-
-## Pickers
+Thresholds follow the Choice fields concept in `interface-craft`.
 
 | Web input | Mobile |
 |-----------|--------|
-| `<select>` with few options | Menu (iOS pull-down, Android exposed dropdown) or segmented control (2 to 4) |
-| `<select>` with many options | Selection screen with search |
+| `<select>` with 2 to 3 options | Options visible inline: segmented control, radio buttons, chips |
+| `<select>` with about 4 to 7 options | Native menu (iOS pull-down, Android exposed dropdown) or bottom sheet |
+| `<select>` with many options | Bottom sheet at its large detent or a selection screen, with search |
 | Date, time | Native date / time picker |
-| Multi-select | Selection screen with checkmarks, or chips |
+| Multi-select | Sheet or screen with checkmarks and "Done", or chips |
 | File input | Camera, photo picker, document scanner, Files (see `native-capabilities.md`) |
 | Range | Slider with visible value, or stepper for small integers |
-
-## Drafts and interruption
-
-| Rule | Detail |
-|------|--------|
-| Save draft | Locally, on each change (debounced) and on backgrounding |
-| Restore | After the app is killed, reopen on the form with the draft |
-| Discard | Closing a dirty form asks to keep or discard |
-| Server drafts | For long content (posts, listings) used across devices |
-
-## Sheet or full screen
-
-| Use a sheet | Use full screen (modal or pushed) |
-|-------------|-----------------------------------|
-| 1 to 3 fields, quick action (rename, add a note, filter) | Long or multi-step forms, rich text, attachments |
-| Context behind must stay visible | Keyboard would cover most of the sheet |
-| Swipe down to dismiss is safe | Losing input would hurt: disable swipe dismiss or confirm |
 
 ## Web form to mobile form
 

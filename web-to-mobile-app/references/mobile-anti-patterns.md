@@ -22,7 +22,7 @@ Used at step 6 (contract review) and when reviewing an existing mobile plan or a
 | 16 | Same chrome on both platforms | iOS back arrow on Android, Material FAB copied on iOS | Feels foreign on one platform | Shared design language, platform navigation chrome (see `platform-conventions.md`) | P2 |
 | 17 | Login wall before any value | App opens on a login form with no context | Drop-off at first launch | Value screens first or guest mode when possible; biometrics or passkeys after first login | P1 |
 | 18 | Toast as the only feedback for errors | Error flashes and disappears | Missed, especially with screen readers | Inline error near the cause, snackbar with retry, haptic | P1 |
-| 19 | Keyboard covers inputs | Focused field or submit button hidden by the keyboard | Users cannot see what they type or submit | Scroll to focused field, keyboard-aware layout, correct keyboard type and return key (see `forms-and-input.md`) | P1 |
+| 19 | Keyboard covers inputs | Focused field or submit button hidden by the keyboard | Users cannot see what they type or submit | Scroll to focused field, keyboard-aware layout, correct keyboard type and return key (see `forms-and-input.md` and Keyboard zone in `interface-craft`) | P1 |
 | 20 | No pull to refresh on feeds | List only refreshes by leaving and coming back | Expected gesture missing | System refresh control | P2 |
 
 Report each finding in the Review format: **screen or feature → problem → anti-pattern # → fix**, with its severity.
