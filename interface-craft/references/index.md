@@ -74,3 +74,14 @@ Severity is the review order used by the workflow. The condition after the lette
 | Navigation inside a sheet | an option in a sheet needs a sub-choice | P1 when a sheet opens over a sheet |
 | Dismissal and unsaved input | closing a sheet that holds input | P0 when input is lost on dismiss |
 | Sheet accessibility | any modal sheet | P0 when the sheet can only be closed by a gesture |
+
+## Mobile forms: [mobile-forms.md](mobile-forms.md)
+
+| Concept | Use when | Severity |
+|---|---|---|
+| Form layout | any form on a phone | P1 when the placeholder is the only label |
+| Choice fields | a field where the user picks from options | P1 when a web-style dropdown or calendar is used |
+| Keyboard zone | any form with text input | P0 when the focused field or the primary action is hidden by the keyboard |
+| Form steps | forms with more than ~6 fields or more than one screen of input | P0 when input is lost going back or on interruption; P2 when split too much |
+| Form validation | any form that can reject input | P1 when errors show while typing, only in an alert, or behind a disabled button |
+| Form motion | focus, errors, submit, step changes | P2; P1 when something animates while the user types |

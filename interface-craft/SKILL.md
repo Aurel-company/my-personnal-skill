@@ -52,3 +52,4 @@ Go through the screen and report each issue as: **concept → location → what 
 **Related** (only when the situation appears, no automatic call):
 - `app-motion`: as soon as a concept from the Motion category applies, to set the motion budget by how often the interaction happens.
 - `responsive-web-app`: when safe area, dynamic viewport or touch targets are part of a wider responsive question (breakpoints, tables, navigation).
+- `web-to-mobile-app`: keyboard types and autofill hints per field, and web-to-mobile form mappings, when a mobile form comes from a web app.
