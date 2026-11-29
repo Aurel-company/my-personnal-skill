@@ -62,3 +62,15 @@ Severity is the review order used by the workflow. The condition after the lette
 | Optimistic update | actions that almost always succeed | P0 when used on a destructive action |
 | Progressive disclosure | dense settings, advanced options | — |
 | Layout shift | images, async content, banners, fonts | P0 when it hits a primary action |
+
+## Bottom sheet: [bottom-sheet.md](bottom-sheet.md)
+
+| Concept | Use when | Severity |
+|---|---|---|
+| When to use a sheet | choosing between sheet, full-screen modal, alert or tab bar | P1 when a long form or the main navigation lives in a sheet |
+| Sheet height and detents | any bottom sheet, its snap points, keyboard and inner scroll | P1 when inner scroll and sheet drag fight; P2 for fixed heights or a 100% sheet |
+| Sheet anatomy | grabber, header, scrim, surface, primary button | P0 when the primary action sits under the keyboard or the home indicator |
+| Sheet motion and gesture | opening, closing, dragging between detents | P1 when the release ignores velocity or the sheet is not interruptible |
+| Navigation inside a sheet | an option in a sheet needs a sub-choice | P1 when a sheet opens over a sheet |
+| Dismissal and unsaved input | closing a sheet that holds input | P0 when input is lost on dismiss |
+| Sheet accessibility | any modal sheet | P0 when the sheet can only be closed by a gesture |
